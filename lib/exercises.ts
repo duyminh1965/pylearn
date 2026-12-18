@@ -986,6 +986,7 @@ export function getExercise(id: string): Exercise | undefined {
   return EXERCISES.find(ex => ex.id === id);
 }
 
-export function getAllExercises(): Omit<Exercise, "starterCode" | "hiddenTests">[] {
-  return EXERCISES.map(({ id, title, difficulty }) => ({ id, title, difficulty }));
+export function getAllExercises() {
+    const result = EXERCISES.map(({ id, title, difficulty }) => ({ id, title, difficulty }));
+  return result
 }
