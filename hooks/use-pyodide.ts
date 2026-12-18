@@ -147,9 +147,8 @@ sys.stderr = io.StringIO()
       const stdout = pyodide.runPython('sys.stdout.getvalue()') || '';
       const stderr = pyodide.runPython('sys.stderr.getvalue()') || '';
       const duration = (performance.now() - started)
-      
-      return { status: "success", stdout, stderr, error: "",
-        duration };
+      //, result: { stdout: "", stderr: "", error: "", timedOut: false }
+      return { status: "success", stdout, stderr, error: "", duration };
 
     } catch (err: any) {
       // 4. XỬ LÝ LỖI: Nếu code Python bị lỗi, pyodide sẽ ném JS Error.
