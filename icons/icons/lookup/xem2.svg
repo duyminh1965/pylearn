@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- AI Chip -->
+  <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10 10 10 0 0 1-10-10 10 10 0 0 1 10-10z" fill="url(#aiGradient)"/>
+  
+  <!-- Circuit Lines -->
+  <path d="M8 16v-4l-2 2m8 0v-4l2 2" stroke="#fff" stroke-width="1.5"/>
+  
+  <!-- Image Frame -->
+  <rect x="5" y="5" width="14" height="14" rx="1" fill="#fff" stroke="url(#aiGradient)" stroke-width="1.5"/>
+  
+  <!-- Sparkles -->
+  <path d="M18 3l-1 1m1 5l-2 2m3-7l-1 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "/api/auth/me/route": "app/api/auth/me/route.js",
+  "/(root)/assessment/page": "app/(root)/assessment/page.js",
+  "/(root)/dashboard/page": "app/(root)/dashboard/page.js",
+  "/(company)/contact/page": "app/(company)/contact/page.js",
+  "/(resources)/docs/page": "app/(resources)/docs/page.js",
+  "/(company)/about/page": "app/(company)/about/page.js",
+  "/(root)/page": "app/(root)/page.js"
+}

@@ -1,0 +1,15 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="56" fill="#4285F4" fill-opacity="0.1"/>
+  
+  <!-- S letter with tech-inspired cutout -->
+  <path d="M60 30C45 30 35 38 35 50C35 62 45 68 55 70C65 72 70 75 70 80C70 85 65 90 55 90C45 90 35 85 35 80M45 50C45 42 50 38 60 38C70 38 75 42 75 50M75 80C75 88 70 92 60 92C50 92 45 88 45 80" 
+        stroke="#4285F4" 
+        stroke-width="8" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  
+  <!-- AI-inspired nodes -->
+  <circle cx="45" cy="50" r="4" fill="#34A853"/>
+  <circle cx="75" cy="80" r="4" fill="#EA4335"/>
+</svg>

@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String           @id @default(cuid())
+  email     String           @unique
+  name      String?
+  passwordHash String?
+  progress  LessonProgress[]
+  learningProfile LearningProfile?
+  exerciseAttempts ExerciseAttempt[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  lessons     Lesson[]
+  createdAt   DateTime @default(now())
+}
+
+model Lesson {
+  id          String           @id @default(cuid())
+  courseId    String
+  course      Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  slug        String
+  title       String
+  content     Json
+  sortOrder   Int
+  progress    LessonProgress[]
+  @@unique([courseId, slug])
+  @@index([courseId, sortOrder])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completed   Boolean  @default(false)
+  quizScore   Int?
+  completedAt DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  updatedAt   DateTime @updatedAt
+  @@unique([userId, lessonId])
+  @@index([userId, completed])
+}
+
+model LearningProfile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  weeklyGoalMinutes  Int      @default(120)
+  preferredPace      String   @default("steady")
+  focusTopics        String[] @default([])
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model ExerciseAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  topic       String
+  exerciseId  String
+  score       Int
+  passed      Boolean
+  timeSeconds Int      @default(0)
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, topic, createdAt])
+}

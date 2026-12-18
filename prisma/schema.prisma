@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String           @id @default(cuid())
+  email     String           @unique
+  name      String?
+  passwordHash String?
+  progress  LessonProgress[]
+  learningProfile LearningProfile?
+  exerciseAttempts ExerciseAttempt[]
+  assessmentAttempts AssessmentAttempt[]
+  projectSubmissions ProjectSubmission[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  // ... existing fields
+  notifications Notification[]
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  lessons     Lesson[]
+  createdAt   DateTime @default(now())
+}
+
+model Lesson {
+  id          String           @id @default(cuid())
+  courseId    String
+  course      Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  slug        String
+  title       String
+  content     Json
+  sortOrder   Int
+  progress    LessonProgress[]
+  @@unique([courseId, slug])
+  @@index([courseId, sortOrder])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completed   Boolean  @default(false)
+  quizScore   Int?
+  completedAt DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  updatedAt   DateTime @updatedAt
+  @@unique([userId, lessonId])
+  @@index([userId, completed])
+}
+
+model LearningProfile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  weeklyGoalMinutes  Int      @default(120)
+  preferredPace      String   @default("steady")
+  focusTopics        String[] @default([])
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model ExerciseAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  topic       String
+  exerciseId  String
+  score       Int
+  passed      Boolean
+  timeSeconds Int      @default(0)
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, topic, createdAt])
+}
+
+model AssessmentAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  challengeId String
+  topic       String
+  score       Int
+  passed      Boolean  @default(false)
+  passedTests Int      @default(0)
+  totalTests  Int      @default(0)
+  code        String   @db.Text
+  feedback    String?  @db.Text
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, challengeId, createdAt])
+}
+
+model ProjectSubmission {
+  id          String   @id @default(cuid())
+  userId      String
+  projectId   String
+  code        String   @db.Text
+  score       Int
+  passed      Boolean  @default(false)
+  passedTests Int      @default(0)
+  totalTests  Int      @default(0)
+  feedback    String?  @db.Text
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, projectId, createdAt])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // reply, upvote, mention, achievement, system
+  title     String
+  message   String   @db.Text
+  link      String?
+  data      String?  @db.Text
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, read, createdAt])
+}
+
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  status    String   @default("unread") // Options: "unread", "read", "replied"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
