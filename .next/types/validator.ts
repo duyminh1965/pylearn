@@ -254,24 +254,6 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
-// Validate ../../app/(root)/exercises/[id]/page.tsx
-{
-  type __IsExpected<Specific extends AppPageConfig<"/exercises/[id]">> = Specific
-  const handler = {} as typeof import("../../app/(root)/exercises/[id]/page.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
-// Validate ../../app/(root)/exercises/page.tsx
-{
-  type __IsExpected<Specific extends AppPageConfig<"/exercises">> = Specific
-  const handler = {} as typeof import("../../app/(root)/exercises/page.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
 // Validate ../../app/(root)/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/">> = Specific
@@ -393,33 +375,6 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/dashboard">> = Specific
   const handler = {} as typeof import("../../app/api/dashboard/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
-// Validate ../../app/api/exercises/[id]/route.ts
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/exercises/[id]">> = Specific
-  const handler = {} as typeof import("../../app/api/exercises/[id]/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
-// Validate ../../app/api/exercises/[id]/run/route.ts
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/exercises/[id]/run">> = Specific
-  const handler = {} as typeof import("../../app/api/exercises/[id]/run/route.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
-// Validate ../../app/api/exercises/route.ts
-{
-  type __IsExpected<Specific extends RouteHandlerConfig<"/api/exercises">> = Specific
-  const handler = {} as typeof import("../../app/api/exercises/route.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
