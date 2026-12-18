@@ -3,13 +3,8 @@
 import { useState, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  ArrowLeft, ArrowUp, ArrowDown, MessageSquare, Eye, Share2,
-  Flag, Edit, Trash2, CheckCircle2, Clock, Users, HelpCircle,
-  Trophy, Lightbulb, Target, Send, Loader2, AlertCircle,
-  ChevronDown, ChevronRight, ExternalLink, Copy, Check,
-  BookOpen, Code2, Zap, Award,
-} from "lucide-react";
+import { ArrowLeft, ArrowUp,  MessageSquare, Eye, Flag, CheckCircle2, Clock, Users, HelpCircle,
+  Trophy, Lightbulb, Target, Send, Loader2, ExternalLink, Copy, Check } from "lucide-react";
 
 type Comment = {
   id: string;
