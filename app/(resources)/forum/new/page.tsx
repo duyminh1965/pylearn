@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft, Send, Eye, EyeOff, X, Plus, AlertCircle,
-  CheckCircle2, Loader2, BookOpen, HelpCircle, Trophy,
+  ArrowLeft, Send, Eye, EyeOff, X, AlertCircle,
+  CheckCircle2, Loader2, HelpCircle, Trophy,
   Lightbulb, Target, Users, MessageSquare,
 } from "lucide-react";
 
@@ -254,7 +254,7 @@ export default function NewPostPage() {
             </div>
 
             {showPreview ? (
-              <div className="min-h-[300px] rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div className="min-h-75 rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div className="prose prose-slate max-w-none prose-headings:font-bold prose-a:text-emerald-600">
                   {content ? (
                     <div className="whitespace-pre-wrap">{content}</div>
@@ -324,7 +324,7 @@ export default function NewPostPage() {
                   onKeyDown={handleTagInputKeyDown}
                   placeholder={tags.length < 5 ? "Add tags (press Enter)..." : "Max 5 tags"}
                   disabled={tags.length >= 5}
-                  className="flex-1 min-w-[120px] outline-none text-sm bg-transparent disabled:cursor-not-allowed"
+                  className="flex-1 min-w-30 outline-none text-sm bg-transparent disabled:cursor-not-allowed"
                 />
               </div>
             </div>

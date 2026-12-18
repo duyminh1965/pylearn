@@ -63,7 +63,7 @@ export default function CommunityGuidelinesPage() {
           <article className="space-y-8">
             
             {/* Welcome Section */}
-            <section id="welcome" className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 md:p-8">
+            <section id="welcome" className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-white p-6 md:p-8">
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
                   <Heart size={24} />
@@ -493,7 +493,7 @@ print(f"5! = {result}")
             </section>
 
             {/* Contact & Support */}
-            <section id="contact" className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-6 md:p-8">
+            <section id="contact" className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-white p-6 md:p-8">
               <h2 className="flex items-center gap-2 text-2xl font-bold text-slate-900 mb-6">
                 <Mail className="text-emerald-600" size={28} />
                 Contact & Support
