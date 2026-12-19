@@ -1,8 +1,8 @@
-// File: D:\profinance\pylearn\app\(root)\adaptive\page.tsx
-import * as entry from '../../../../../app/(root)/adaptive/page.js'
+// File: D:\profinance\pylearn\app\(root)\page.tsx
+import * as entry from '../../../../app/(root)/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
-type TEntry = typeof import('../../../../../app/(root)/adaptive/page.js')
+type TEntry = typeof import('../../../../app/(root)/page.js')
 
 type SegmentParams<T extends Object = any> = T extends Record<string, any>
   ? { [K in keyof T]: T[K] extends string ? string | string[] | undefined : never }

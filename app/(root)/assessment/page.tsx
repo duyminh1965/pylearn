@@ -3,38 +3,7 @@ import { useEffect, useState, useMemo } from "react";
 import { Code2, Lightbulb, Play, Trophy, FolderKanban, CheckCircle2, Clock3, Search, ChevronDown } from "lucide-react";
 import { Editor } from "@monaco-editor/react";
 import { usePyodide } from "@/hooks/use-pyodide";
-
-type Challenge = {
-    id: string;
-    title: string;
-    topic: string;
-    difficulty: string;
-    prompt: string;
-    starter: string;
-    hints: string[];
-    tests: string[];
-};
-
-type Project = {
-    id: string;
-    title: string;
-    level: string;
-    brief: string;
-    requirements: string[];
-    starter: string;
-    tests: string[];
-};
-
-type Result = {
-    passed: boolean;
-    score: number;
-    passedTests: number;
-    totalTests: number;
-    feedback: string;
-    output?: string;
-    error?: string | null;
-    durationMs?: number;
-};
+import { Challenge, Project, Result } from "@/lib/assessments";
 
 export default function AssessmentWorkshop() {
     const [user, setUser] = useState<{ id: string; email: string; name: string | null } | null>(null);
@@ -66,7 +35,7 @@ export default function AssessmentWorkshop() {
     const [projectFilterLevel, setProjectFilterLevel] = useState<string>("All");
     const [projectVisibleCount, setProjectVisibleCount] = useState(20);
 
-    const { isLoading, runCodeOne } = usePyodide();
+    const { runCodeOne } = usePyodide();
 
     useEffect(() => {
         fetch("/api/auth/me").then(r => r.json()).then(async data => {
@@ -387,12 +356,10 @@ export default function AssessmentWorkshop() {
                                                                     : "border-slate-200 hover:bg-slate-50 hover:border-slate-300"
                                                         }`}
                                                     >       
-                                                        <span className={`block font-semibold text-sm leading-tight mb-1 ${isCompleted ? "text-emerald-700" : "text-slate-900"}`}>
-                                                            {isCompleted && <CheckCircle2 size={14} className="inline mr-1.5 -mt-0.5" />}
-                                                            {displayIndex}
-                                                        </span>
                                                         <div className="flex items-start justify-between gap-2">
-                                                            <span className={`block font-semibold text-sm leading-tight ${isCompleted ? "text-emerald-900" : "text-slate-900"}`}>
+                                                            <span className={`block font-semibold text-sm leading-tight ${isCompleted ? "text-emerald-700" : "text-slate-900"}`}>
+                                                                {isCompleted && <CheckCircle2 size={14} className="inline mr-1.5 -mt-0.5" />}
+                                                                {displayIndex+". "}
                                                                 {x.title}
                                                             </span>
                                                             <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${

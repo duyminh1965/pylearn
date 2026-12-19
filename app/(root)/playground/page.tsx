@@ -2,31 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { 
-  ArrowLeft, Play, RotateCcw, Trash2, Terminal, 
-  CheckCircle2, Loader2, Download, Copy, Check
-} from "lucide-react";
+import { ArrowLeft, Play, RotateCcw, Trash2, Terminal, 
+  CheckCircle2, Loader2, Download, Copy, Check } from "lucide-react";
 import { Editor } from "@monaco-editor/react";
 import { usePyodide } from "@/hooks/use-pyodide";
-
-const TEMPLATES = [
-  {
-    name: "Hello World",
-    code: `print("Hello, World!")\n\nname = "Pythonista"\nprint(f"Welcome to the {name} Playground!")`
-  },
-  {
-    name: "List Comprehension",
-    code: `# Generate squares of even numbers\nnumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\neven_squares = [x**2 for x in numbers if x % 2 == 0]\n\nprint(f"Original: {numbers}")\nprint(f"Even squares: {even_squares}")`
-  },
-  {
-    name: "Async/Await",
-    code: `import asyncio\n\nasync def fetch_data(delay):\n    print(f"Fetching data, will take {delay} seconds...")\n    await asyncio.sleep(delay)\n    return "Data received!"\n\nasync def main():\n    print("Starting async task...")\n    result = await fetch_data(2)\n    print(result)\n\nawait main()`
-  },
-  {
-    name: "OOP Example",
-    code: `class Dog:\n    def __init__(self, name, breed):\n        self.name = name\n        self.breed = breed\n    \n    def bark(self):\n        return f"{self.name} says woof!"\n\nmy_dog = Dog("Rex", "German Shepherd")\nprint(my_dog.bark())`
-  }
-];
+import { TEMPLATES } from "@/lib/playground";
 
 export default function PlaygroundPage() {
   const [code, setCode] = useState(TEMPLATES[0].code);
@@ -131,8 +111,8 @@ export default function PlaygroundPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col">
       
       {/* ================= HEADER ================= */}
-      <div className="bg-white border-b border-slate-200 sticky top-0 z-40">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div className="bg-white  sticky top-0 z-40">
+        <div className="mx-auto border-t border-emerald-200 bg-linear-to-b from-emerald-50 to-white p-6 rounded-t-2xl max-w-7xl px-4 py-4 sm:px-6 lg:px-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <Link 
@@ -156,7 +136,7 @@ export default function PlaygroundPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={copyCode}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
                 title="Copy code (Ctrl+C)"
               >
                 {copied ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
@@ -164,7 +144,7 @@ export default function PlaygroundPage() {
               </button>
               <button
                 onClick={downloadCode}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors"
                 title="Download code (Ctrl+S)"
               >
                 <Download size={16} />
@@ -172,7 +152,7 @@ export default function PlaygroundPage() {
               </button>
               <button
                 onClick={handleReset}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
                 title="Reset code"
               >
                 <RotateCcw size={16} />
@@ -181,7 +161,7 @@ export default function PlaygroundPage() {
               <button
                 onClick={handleRun}
                 disabled={isRunning || isPyodideLoading}
-                className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm shadow-emerald-200"
+                className="flex items-center gap-2 rounded-lg bg-emerald-600 px-2 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm shadow-emerald-200"
                 title="Run code (Ctrl+Enter)"
               >
                 {isRunning || isPyodideLoading ? (

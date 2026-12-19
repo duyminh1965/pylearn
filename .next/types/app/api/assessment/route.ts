@@ -1,8 +1,8 @@
-// File: D:\profinance\pylearn\app\api\adaptive\route.ts
-import * as entry from '../../../../../app/api/adaptive/route.js'
+// File: D:\profinance\pylearn\app\api\assessment\route.ts
+import * as entry from '../../../../../app/api/assessment/route.js'
 import type { NextRequest } from 'next/server.js'
 
-type TEntry = typeof import('../../../../../app/api/adaptive/route.js')
+type TEntry = typeof import('../../../../../app/api/assessment/route.js')
 
 type SegmentParams<T extends Object = any> = T extends Record<string, any>
   ? { [K in keyof T]: T[K] extends string ? string | string[] | undefined : never }

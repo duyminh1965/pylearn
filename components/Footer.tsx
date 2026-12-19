@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Twitter, Youtube, DiscIcon as Discord, Mail, ArrowRight } from "lucide-react";
+import { Github, Twitter, Youtube, DiscIcon as Discord } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();

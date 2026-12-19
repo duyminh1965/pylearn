@@ -8,10 +8,10 @@ export async function assessmentSave(userId: string, challengeId: string, topic:
 ) {
   
   try {
-    console.log(2212)
+    
     const attempt= await prisma.assessmentAttempt.create({data:{userId, challengeId,topic,
         score,passed:passed1,passedTests,totalTests,code,feedback}});
-        console.log(2212, attempt.id)
+        
         
     return attempt.id  ;
   } catch (error) {
