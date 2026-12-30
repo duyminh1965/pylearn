@@ -33,4 +33,18 @@ export const COURSE_CONFIG = {
     bgColor: 'bg-violet-100',
     _Color: 'violet'
   }
+  ,
+  dsa: {
+    title: "Learn Python: Data Structures & Algorithms",
+    tagline: "Master Python's internals & performance",
+    description: "Master the foundational building blocks of efficient software. Learn to analyze complexity, implement core data structures from scratch, and solve classic algorithmic problems.",
+    levelLabel: "Dsa level",
+    apiRoute: "/api/progress/dsa",
+    defaultCode: 'import asyncio\n\nasync def main():\n    print("Welcome to Advanced Python!")\n    await asyncio.sleep(1)\n    print("Mastering concurrency...")\n\nasyncio.run(main())',
+    textColor: 'text-blue-500',
+    bgColor: 'bg-blue-100',
+    _Color: 'blue',
+    hours_: "3.5",
+    lessons: DsaLessons
+  },
 } as const;
