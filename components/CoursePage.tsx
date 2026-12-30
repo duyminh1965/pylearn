@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BookOpen, BrainCircuit, CheckCircle2, ChevronRight, Clock3, Play, Terminal, Trophy, Menu, X } from "lucide-react";
 import { usePyodide } from "@/hooks/use-pyodide";
-import { Beginner, Intermediate, Advanced } from "@/lib/learning";
+import { Beginner, Intermediate, Advanced, DsaLessons } from "@/lib/learning";
 import { COURSE_CONFIG } from "./types";
 import Lesson from "./types/course/Lesson";
 import Practice from "./types/course/Practice";
@@ -15,7 +15,7 @@ export default function CoursePage({ level }: { level: CourseLevel }) {
   const config = COURSE_CONFIG[level];
   
   // Dynamically select the lesson data based on the level
-  const lessons = level === "beginner" ? Beginner : level === "intermediate" ? Intermediate : Advanced;
+  const lessons = level === "beginner" ? Beginner : level === "intermediate" ? Intermediate : level === "advanced" ? Advanced : DsaLessons;
 
   const [active, setActive] = useState(0);
   const [user, setUser] = useState<{id:string;email:string;name:string|null}|null>(null);
