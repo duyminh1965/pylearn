@@ -44,7 +44,6 @@ export const COURSE_CONFIG = {
     textColor: 'text-blue-500',
     bgColor: 'bg-blue-100',
     _Color: 'blue',
-    hours_: "3.5",
-    lessons: DsaLessons
+    hours_: "3.5",    
   },
 } as const;
